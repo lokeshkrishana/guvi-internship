@@ -1,0 +1,18 @@
+{
+    "name": "acer/guvi-internship",
+    "type": "n",
+    "autoload": {
+        "psr-4": {
+            "Acer\\GuviInternship\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "b"
+        }
+    ],
+    "require": {
+        "predis/predis": "^3.5",
+        "mongodb/mongodb": "^2.3"
+    }
+}
