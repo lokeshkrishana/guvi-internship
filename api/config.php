@@ -5,17 +5,21 @@ require_once __DIR__ . '/../vendor/autoload.php';
 use MongoDB\Client as MongoClient;
 use Predis\Client as RedisClient;
 
+
 // --------------------
-// MySQL Connection
+// MySQL Connection (Railway)
 // --------------------
-$mysqlHost = "localhost";
-$mysqlDB   = "guvi_internship";
+
+$mysqlHost = "mysql.railway.internal";
+$mysqlPort = "3306";
+$mysqlDB   = "railway";
 $mysqlUser = "root";
-$mysqlPass = "";
+$mysqlPass = "CxbdSUpoMCfUyJXkDKfqCrxeoViaYxBb";
 
 try {
+
     $pdo = new PDO(
-        "mysql:host=$mysqlHost;dbname=$mysqlDB;charset=utf8mb4",
+        "mysql:host=$mysqlHost;port=$mysqlPort;dbname=$mysqlDB;charset=utf8mb4",
         $mysqlUser,
         $mysqlPass
     );
@@ -23,47 +27,58 @@ try {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 } catch (PDOException $e) {
+
     die(json_encode([
         "success" => false,
-        "message" => "MySQL Connection Failed"
+        "message" => "MySQL Connection Failed: " . $e->getMessage()
     ]));
 }
+
 
 // --------------------
 // MongoDB Connection
 // --------------------
+// Replace with MongoDB Atlas connection string later
+
 try {
-    $mongo = new MongoClient("mongodb://127.0.0.1:27017");
+
+    $mongo = new MongoClient(
+        "YOUR_MONGODB_CONNECTION_STRING"
+    );
 
     $mongoDB = $mongo->guvi_internship;
 
 } catch (Exception $e) {
+
     die(json_encode([
         "success" => false,
-        "message" => "MongoDB Connection Failed"
+        "message" => "MongoDB Connection Failed: " . $e->getMessage()
     ]));
 }
+
 
 // --------------------
 // Redis Connection
 // --------------------
+// Replace with Redis Cloud details later
+
 try {
 
     $redis = new RedisClient([
+
         "scheme" => "tcp",
-        "host"   => "127.0.0.1",
-        "port"   => 6379
+        "host"   => "YOUR_REDIS_HOST",
+        "port"   => 6379,
+        "password" => "YOUR_REDIS_PASSWORD"
+
     ]);
 
 } catch (Exception $e) {
 
     die(json_encode([
         "success" => false,
-        "message" => "Redis Connection Failed"
+        "message" => "Redis Connection Failed: " . $e->getMessage()
     ]));
 }
-
-$mongo = new MongoDB\Client("mongodb://127.0.0.1:27017");
-$mongoDB = $mongo->guvi_internship;
 
 ?>
